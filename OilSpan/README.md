@@ -63,7 +63,7 @@ On real data, read the next rectangle printed by the program. Fill only that are
 
 ## Check the results in one command
 
-Run `python run_checks.py` inside `OilSpan/` with the complete distribution. This verifies the files, recalculates the spatial comparisons from the stored field measurements and checks the published numbers. It prints the four comparisons with the residual U-Net, including the corners. Temporary tables are removed when the command finishes. Add `--algorithms` to check the algorithms and verify spatial tests by direct sign enumeration. Use `--files` alone for a checksum check with only the Python standard library. The file list in `../SHA256SUMS.txt` covers the three supplied directories. Run the checks on an unedited copy, with Python assertions enabled.
+Run `python run_checks.py` inside `OilSpan/` with the complete distribution. This verifies the files, recalculates the spatial comparisons from the stored field measurements and checks the published numbers. It prints the four comparisons with the residual U-Net, including the corners. Temporary tables are removed when the command finishes. Add `--algorithms` to check the algorithms and verify spatial tests by direct sign enumeration. Use `--files` alone for a checksum check with only the Python standard library. The file list in `../SHA256SUMS.txt` covers the core files. Each optional weights archive has its own manifest. The download helper checks the archive and the extracted weights. Run the checks on an unedited copy, with Python assertions enabled.
 
 ## Recalculate the tables
 
