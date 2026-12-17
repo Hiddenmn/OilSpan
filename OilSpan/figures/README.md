@@ -34,6 +34,8 @@ Open the generated file in a browser. Select a plane to see the original section
 
 The script recomputes the form matrices from stored pair probabilities and island masses. It checks the predicted matrix against Figure 2, the probabilities against Figure 9 and the error against field 97 in `benchmark/locations.csv`. The 33 labelled sections determine the reference matrix and whether an oil path can reach A from D within the last interval. The generated viewer contains those local crops and should retain its linked data credits.
 
+The separate file `paper_values/figures/field97_background.npz` retains non-oil context for Figures 1, 4 and 8 and the interactive view. It contains the background codes from the same reviewed carbonate sections of [Pak et al.](https://doi.org/10.6084/m9.figshare.c.4190738), cropped to field 97. All oil pixels are zero in this layer. The plotting code adds the background after extracting the graph inputs from the five-form masks.
+
 ## Sources
 
 | Figures | Inputs beyond the files in this package | What the drawing program uses |

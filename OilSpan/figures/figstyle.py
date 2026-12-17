@@ -71,7 +71,12 @@ def field():
     d["node"], d["link"] = getpatch(d, sampled)
     d["ids"] = label_slices(sampled)[0]
     d["sampled"] = sampled
-    d["cube"] = x
+    # Restore the non-oil context for the illustration after extracting graph inputs.
+    with np.load(F / "field97_background.npz", allow_pickle=False) as src:
+        background = src["background"]
+    if background.shape != x.shape or np.any(background > 2) or np.any((background > 0) & (x > 0)):
+        raise ValueError("Field 97 background and oil mask disagree")
+    d["cube"] = np.where(x >= 3, x, background)
     return d
 
 
