@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.nb[ci]
+*.zip
+*.pdf
+*.docx
+*.log
+*.tmp
+.venv/
+.DS_Store
+ComparisonWeights/
+RepeatedFits/
+OilSpan/work/
+OilSpan/water/
+OilSpan/out/
+OilSpan/example/
+OilSpan/replay.csv

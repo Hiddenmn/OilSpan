@@ -1,0 +1,8 @@
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.0.3
+threadpoolctl==3.6.0
+Pillow==12.2.0
+opencv-python==4.13.0.92
+numba==0.65.1
+torch==2.11.0

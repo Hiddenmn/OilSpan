@@ -1,0 +1,11 @@
+# Component tests on an omitted specimen
+
+We have already examined the comparisons on P, B1 and K, the fits on P with one change at a time and the full models trained on pairs of specimens. This extension examines how the components behave when we fit *each variant* without the specimen under evaluation. It reuses the central fields and the original folds. It does not add independent specimens.
+
+For each of HP, HB and HK, fit the original two networks and all eight fitted variants with seeds 23, 67 and 109. Keep the inputs, training and validation regions, hyperparameters, checkpoint criterion and ensemble rule of each variant in ablations.py. Include the concurrently refitted complete model as the within-run comparator. Score all 508 eligible fields at their original coordinates. Use the validation regions of the two source rocks only for checkpoint selection. Do not use this comparison for model selection.
+
+For the link graph, compare both the pair score and absolute matrix error after removing the two image inputs together, using just the island image, using just the contact image, dropping the merge level, fitting with local labels alone and restricting the readout to direct edges. In the last comparison all noncandidate pairs are assigned zero. This tests the reach of paths, not an independently trained all-pair model.
+
+For the form graph, compare absolute matrix error after replacing the neighbour by the island itself, withholding input forms, omitting messages, using measured fractions with the fitted total masses, omitting the measured share in the gap mixture and omitting the adjustment across fields at common depths. Hold the grouping estimate fixed. As a joint ablation, also restrict the grouping to direct edges while using measured fractions and the same total masses.
+
+Use paired differences (variant minus full) with equal weight for the three rocks. Retain the existing two-sided sign enumeration over spatial blocks, marginal percentile intervals with 30,000 draws and the original sensitivity to blocks of three levels. For each block length apply Holm adjustment across all six pair comparisons and separately across all thirteen matrix comparisons. Report all results including reversals. Keep the earlier development and comparator families unchanged.

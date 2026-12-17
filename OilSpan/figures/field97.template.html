@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>OilSpan · Field 97</title>
+<style>
+:root{
+  --page:#f5f7f7;--sheet:#fff;--ink:#162e42;--muted:#526676;--line:#d7e0e5;--soft:#edf2f4;
+  --human:#137266;--mauve:#7156a3;--berry:#ab4367;--navy:#274676;--teal:#107e78;
+  --fill:#e3f3ef;--rule:#b5c6cf;--rulelight:#e4e9ee;--tint:#f5f8fa;--focus:#1070b5;
+}
+@media(prefers-color-scheme:dark){
+  :root{--page:#111a22;--sheet:#17232e;--ink:#ebf3f8;--muted:#b2c1cd;--line:#344957;--soft:#243542;
+    --human:#72dac5;--mauve:#bda4e3;--berry:#f197b0;--navy:#9eb9ed;--teal:#56c4bc;
+    --fill:#193b3b;--rule:#5c7180;--rulelight:#304049;--tint:#1c2d3b;--focus:#80caff}
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--page);font:15px/1.52 "Segoe UI","Microsoft YaHei UI","PingFang SC",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:0 auto;padding:24px 36px 28px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(23px,3.6vw,33px);font-weight:650;line-height:1.23;letter-spacing:-.025em}
+h2{font-size:19px;font-weight:650;line-height:1.3;letter-spacing:-.012em}
+small, .note{font-size:13px;color:var(--muted)}
+b,strong{font-weight:650}
+button{color:inherit;background:transparent;font:inherit;cursor:pointer;touch-action:manipulation;border:none;padding:0}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+a{color:var(--teal);text-underline-offset:3px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.brand{font-size:21px;font-weight:700;letter-spacing:-.035em;gap:8px}
+.brand svg{height:25px;width:28px;color:var(--teal)}
+code,.code{font:600 12px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.065em;color:var(--muted)}
+.brand .code{padding-left:12px;margin-left:8px;border-left:1px solid var(--rule);font-weight:500}
+.top{padding-bottom:12px;border-bottom:1px solid var(--rule);margin-bottom:17px}
+#language{background:var(--sheet);border:1px solid var(--line);padding:4px 12px;border-radius:5px;font-size:13px;line-height:1.6}
+.subtitle{margin-top:7px;color:var(--muted)}
+.layer{margin-top:20px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 15px;font-size:13px}
+.key{display:inline-flex;gap:6px;align-items:center}
+.key::before{content:"";width:11px;height:11px;border-radius:2px;background:var(--sw)}
+#browse,.link{font-weight:600;color:var(--human);display:flex;align-items:center;gap:8px;font-size:14px}
+#browse:hover,.link:hover{text-decoration:underline;text-underline-offset:4px}
+#strip{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:11px}
+.slice{display:block;text-align:left;min-width:0;line-height:1}
+.slice small{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:12px;padding:6px 2px;color:var(--muted)}
+.slice small i{font-style:normal;font-size:12px;color:var(--ink)}
+.plane{display:block;position:relative;isolation:isolate;background:#e8edf0;aspect-ratio:1;overflow:hidden;line-height:1;border-radius:4px}
+.slice .plane{border:1px solid var(--line)}
+.slice:hover .plane{border-color:var(--teal)}
+.plane img,.plane svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.plane img{image-rendering:pixelated}
+.plane svg{overflow:visible}
+#trip{display:flex;flex-wrap:wrap;gap:6px 13px;color:var(--muted);font-size:13px;align-items:center}
+#trip .link{font-size:13px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:38px;border-top:1px solid var(--line);margin-top:21px;padding-top:22px}
+.split>section{min-width:0}
+.split>section+section{border-left:1px solid var(--line);padding-left:31px}
+.head{display:flex;align-items:center;gap:9px;margin-bottom:13px;flex-wrap:wrap}
+.head .code{color:var(--teal);font-size:11px}
+.choices{display:flex;flex-wrap:wrap;gap:4px;background:var(--soft);padding:4px;border-radius:7px;max-width:100%;width:fit-content}
+.choices button{font-size:13px;font-weight:550;color:var(--muted);border:1px solid transparent;border-radius:5px;line-height:1.5;padding:5px 11px}
+.choices button:hover{color:var(--ink)}
+.choices button[aria-pressed=true]{background:var(--sheet);color:var(--ink);border-color:var(--rule)}
+.barGroup{margin:16px 0 12px}
+.prob{display:grid;align-items:center;grid-template-columns:43px 1fr 75px;gap:10px;padding:5px 0}
+.prob strong{font-size:14px}
+.prob b{text-align:right;font-size:15px}
+.track{background:var(--soft);height:13px;border-radius:3px;position:relative;display:block}
+.track i{height:100%;border-radius:3px;display:block;background:var(--bar)}
+.track .prior{position:absolute;top:-3px;height:19px;width:2px;background:var(--ink);transform:translateX(-1px)}
+.detail{font-size:14px;padding-top:8px}
+#feedback{padding:11px 14px;border-left:3px solid var(--teal);background:var(--fill);margin-top:12px;min-height:74px;font-size:14px;line-height:1.58}
+#feedback[data-assumption="true"]{border-left-color:var(--mauve);background:color-mix(in srgb,var(--mauve) 11%,var(--sheet))}
+.smallstat{display:flex;gap:9px 24px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:14px;padding-top:11px}
+.smallstat span{display:block;font-size:13px;color:var(--muted)}
+.smallstat b{font-size:20px;line-height:1.45;letter-spacing:-.02em}
+#matrix{margin-top:10px;display:grid;grid-template-columns:minmax(58px,.92fr) repeat(5,minmax(0,1fr));gap:3px;align-items:stretch}
+#matrix .axis{align-self:center;text-align:center;font-size:12px;line-height:1.3;color:var(--muted);padding:3px 0}
+#matrix .y{text-align:left}
+#matrix .cell{font:500 13px/1.2 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;min-height:33px;border-radius:3px}
+#matrix .cell[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px;position:relative}
+#matrix .cell:hover{box-shadow:inset 0 0 0 1px currentColor}
+#cellNote{font-size:14px;margin-top:10px;line-height:1.55}
+#scale{font-size:12px;display:flex;gap:6px;justify-content:flex-end;align-items:center;margin-top:6px;color:var(--muted)}
+#scale i{width:92px;height:7px;border-radius:1px}
+#scale .unit{margin-right:auto}
+#hint{color:var(--muted);font-size:13px;margin-top:6px}
+footer{margin-top:22px;border-top:1px solid var(--rule);padding-top:12px;display:flex;flex-wrap:wrap;gap:5px 10px;font-size:12.5px;color:var(--muted)}
+footer details{width:100%;font-size:13px;margin-bottom:3px}
+footer summary{font-weight:600;color:var(--ink);cursor:pointer;width:fit-content}
+footer p{margin:5px 0;max-width:90ch}
+dialog{background:var(--sheet);color:var(--ink);border:1px solid var(--rule);padding:20px 24px 22px;max-height:94dvh;border-radius:10px;width:min(620px,95vw);max-width:96vw;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(12 30 45 / 55%)}
+dialog .choices{margin:10px auto 11px}
+.close{width:36px;height:36px;border-radius:50%;font-size:23px;line-height:1;background:var(--soft)}
+#large{width:min(100%,460px,49vh);margin:0 auto 11px}
+#large .plane{border-radius:2px}
+#at{font-size:16px;font-weight:650}
+#type{font-size:13px;letter-spacing:0;font-weight:600;color:var(--mauve)}
+#type[data-input=true]{color:var(--teal)}
+#depth{width:100%;margin:12px 0 6px;accent-color:var(--teal);cursor:ew-resize}
+#levels{display:flex;justify-content:space-between;margin:0 2px}
+#levels button{font-size:13px;font-weight:600;color:var(--human)}
+#layers{justify-content:center;margin-bottom:12px}
+#insight{font-size:14px;margin-top:12px}
+#atHead{flex:1}
+@media(max-width:940px){
+  main{padding:17px 22px 22px}
+  .split{gap:20px}
+  .split>section+section{padding-left:18px}
+  .choices button{padding:5px 7px}
+  #matrix .cell{font-size:12px}
+  .smallstat{gap:8px 16px}
+}
+@media(max-width:790px){
+  main{max-width:680px}
+  .split{grid-template-columns:1fr;gap:19px}
+  .split>section+section{padding:20px 0 0;border:0;border-top:1px solid var(--line)}
+  #matrix .cell{min-height:39px}
+  #strip{gap:5px}
+  .slice small i{display:none}
+  .slice small{justify-content:center}
+  #matrix .cell{font-size:14px}
+  .choices button{padding:6px 13px}
+}
+@media(max-width:540px){
+  main{padding:14px 15px 18px}
+  .brand .code{font-size:11px;padding-left:8px;margin-left:3px;letter-spacing:.01em}
+  .brand{font-size:17px;gap:5px}
+  #language{padding:4px 8px;font-size:12px}
+  .legend{font-size:12px;gap:5px 11px}
+  .subtitle{font-size:14px}
+  #strip{grid-template-columns:repeat(6,1fr);gap:5px 7px}
+  #strip .slice{grid-column:span 2}
+  #strip .slice:nth-child(4){grid-column:2/span 2}
+  #strip .slice:nth-child(5){grid-column:4/span 2}
+  #matrix .cell{font-size:12px}
+  #matrix .axis{font-size:11px}
+  .choices button{font-size:12px;padding:6px 7px;flex:1 1 auto}
+  .choices{width:100%}
+  #matrix{grid-template-columns:52px repeat(5,minmax(0,1fr));gap:2px}
+  h2{font-size:18px}
+  .smallstat{gap:8px 17px}
+  dialog{padding:14px}
+  #matrix .cell[aria-pressed=true]{outline-width:1px}
+  #scale i{width:68px}
+}
+@media(max-width:365px){
+  .brand .code{font-size:10px}
+  main{padding-inline:10px}
+  #matrix .cell{font-size:11px}
+  #matrix{grid-template-columns:46px repeat(5,minmax(0,1fr))}
+  .choices button{padding-inline:5px}
+  #scale .unit{max-width:145px}
+}
+@media(pointer:coarse){.choices button,#matrix .cell,.link,#browse,#language,.close,#levels button{min-height:44px}}
+@media print{body{background:white}main{padding:0}#language,dialog,#browse,.link{display:none}.split{grid-template-columns:1fr 1fr}*{print-color-adjust:exact}}
+
+#sidePane{border-radius:2px;overflow:hidden}
+#sidePane svg{background:#fafbfd;width:100%;display:block}
+#side,#planeLabel{display:none}
+dialog[data-bodies=true]{width:min(930px,95vw)}
+dialog[data-bodies=true] #views{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;max-width:min(100%,102vh);margin:0 auto}
+dialog[data-bodies=true] #side,dialog[data-bodies=true] #planeLabel{display:block}
+#views figcaption{text-align:center;color:var(--muted);font-size:13px;line-height:1.4;margin-top:5px}
+dialog[data-bodies=true] #large{margin-bottom:0}
+#layers{margin-top:10px}
+@media(max-width:690px){
+  dialog[data-bodies=true] #views{grid-template-columns:1fr;gap:12px}
+  dialog[data-bodies=true] #views figure{width:min(100%,340px,31vh);margin:auto}
+  #views figcaption{font-size:12px}
+  dialog[data-bodies=true] #layers{font-size:12px;margin:6px auto}
+  #insight{font-size:13px}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="top row between">
+  <div class="brand row">
+    <svg viewBox="0 0 28 26" aria-hidden="true"><path fill="currentColor" d="M1 7 14 1 27 7 14 13Z"/><path fill="none" stroke="currentColor" stroke-width="2" d="m1 12 13 6 13-6M1 18l13 6 13-6"/></svg>
+    OilSpan <span class="code">P &nbsp;/&nbsp; NPI-006 &nbsp;/&nbsp; 97</span>
+  </div>
+  <button type="button" id="language">中文</button>
+</header>
+<h1 id="title"></h1>
+<p id="desc" class="subtitle"></p>
+<section aria-labelledby="title">
+  <div class="layer">
+    <div class="legend" id="legend"></div>
+    <button type="button" id="browse"></button>
+  </div>
+  <div id="strip"></div>
+  <div id="trip"></div>
+</section>
+<div class="split">
+  <section aria-labelledby="relations">
+    <div class="head"><h2 id="relations"></h2><span class="code" id="num1"></span></div>
+    <div id="ask" class="choices" role="group" aria-labelledby="relations"></div>
+    <div id="bars" class="barGroup"></div>
+    <div class="note" id="prior"></div>
+    <div id="feedback" aria-live="polite"></div>
+    <div id="stats" class="smallstat"></div>
+  </section>
+  <section aria-labelledby="composition">
+    <div class="head"><h2 id="composition"></h2><span class="code" id="num2"></span></div>
+    <div id="contrast" class="choices" role="group" aria-labelledby="composition"></div>
+    <div id="matrix" role="group" aria-labelledby="composition"></div>
+    <div id="scale"></div>
+    <p id="cellNote" aria-live="polite"></p>
+    <p id="hint"></p>
+  </section>
+</div>
+<footer><details><summary id="about"></summary><p id="source"></p><p id="notation"></p></details>
+  <span id="credit"></span><a href="https://github.com/Hiddenmn/OilSpan/releases/tag/v1.0.0" rel="noopener noreferrer" target="_blank">OilSpan v1.0.0</a>
+  <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer" target="_blank">CC BY 4.0</a><span id="adapted"></span>
+</footer>
+</main>
+<dialog id="viewer" aria-labelledby="at">
+  <div class="row between"><div id="atHead"><div id="at"></div><div id="type"></div></div><button id="close" type="button" class="close">×</button></div>
+  <div class="choices" id="colourMode" role="group"></div>
+  <div id="views"><figure><div id="large"></div><figcaption id="planeLabel"></figcaption></figure>
+    <figure id="side"><div id="sidePane"></div><figcaption id="sideLabel"></figcaption></figure></div>
+  <div id="layers" class="legend"></div>
+  <input type="range" step="1" min="0" max="32" value="16" id="depth">
+  <div id="levels"></div>
+  <p id="insight" aria-live="polite"></p>
+</dialog>
+<script id="measured" type="application/json">__FIELD97__</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el("measured").textContent);
+let lang=data.lang, answer=0, view=0, cell=24, z=16, paint=0;
+const T=(cn,en)=>lang==="zh"?cn:en;
+const formNames=()=>T(["膜状","角隅状","滴状","柱状","簇状"],["Film","Corner","Droplet","Column","Cluster"]);
+const swatches=["#D72F79","#8852A6","#009E93","#539EE0","#25366F"];
+const shade=["#147e78","#435c9f","#b36082","#bbc8d1"];
+const labelPositions={Q:[119,27],R:[122,73],S:[121,81],T:[103,12],D:[27,48],A:[42,16],B:[106,58]};
+const lColour={Q:"#05665f",R:"#05665f",S:"#694c94",T:"#694c94",D:"#223c62",A:"#223c62",B:"#9a375b"};
+const percent=(f,p=2)=>(100*f).toFixed(p)+"%";
+const delta=(f,p=2)=>((Math.abs(f)*100<.5*10**(-p))?"":f>0?"+":"−")+(100*Math.abs(f)).toFixed(p);
+const namePair=k=>k[0]+"–"+k[1];
+function keys(names,colours){
+  return names.map((n,i)=>'<span class="key" style="--sw:'+colours[i]+'">'+n+'</span>').join("");
+}
+function set(id,x){el(id).textContent=x}
+function highlight(id,k){
+  Array.from(el(id).children).forEach((b,i)=>b.setAttribute("aria-pressed",String(k===i)));
+}
+function buttons(id,labels,index,change){
+  const root=el(id);
+  root.replaceChildren();
+  labels.forEach((label,i)=>{
+    const b=document.createElement("button");
+    b.type="button";
+    b.textContent=label;
+    b.addEventListener("click",()=>{highlight(id,i);change(i)});
+    root.append(b);
+  });
+  highlight(id,index);
+}
+function pane(depth,mode,big){
+  const letters=Object.entries(data.points).filter(([,pt])=>pt[0]===depth);
+  const k=big?6.35:8.3;
+  const markers=letters.map(([letter,[,x,y]])=>{
+    const [a,b]=labelPositions[letter],colour=lColour[letter];
+    return '<path d="M'+a+' '+b+'L'+x+' '+y+'" fill="none" stroke="#fff" stroke-width="2.25"/>'+
+      '<path d="M'+a+' '+b+'L'+x+' '+y+'" fill="none" stroke="'+colour+'" stroke-width="1.05"/>'+
+      '<circle cx="'+x+'" cy="'+y+'" r="1.75" fill="'+colour+'" stroke="#fff" stroke-width=".7"/>'+
+      '<circle cx="'+a+'" cy="'+b+'" r="'+k+'" fill="'+colour+'" stroke="white" stroke-width="1"/>'+
+      '<text x="'+a+'" y="'+(b+k*.42)+'" font-family="Arial,sans-serif" text-anchor="middle" fill="#fff" font-size="'+(k*1.27)+'" font-weight="bold">'+letter+'</text>';
+  }).join("");
+  let line="";
+  if(mode===1){
+    line='<path d="M58.5 14v38" stroke="#fff" stroke-width="1.6"/><path d="M58.5 14v38" stroke="#0c4d66" stroke-width=".7" stroke-dasharray="2 2"/>';
+    const path=data.path.filter(s=>s[0]===depth);
+    if(path.length){
+      const [,y,x]=path[0],y2=path[path.length-1][1];
+      const d="M"+(x+.5)+" "+(y+.5)+"L"+(x+.5)+" "+(y2+.5);
+      line+='<path d="'+d+'" stroke="#fff" stroke-linecap="round" stroke-width="3"/><path d="'+d+'" stroke="#b32a53" stroke-width="1.5" stroke-linecap="round"/>';
+    }
+  }
+  const label=T("索引 "+(625+depth)+"","Section "+(625+depth))+" "+letters.map(([id])=>id).join(", ");
+  return '<span class="plane"><img alt="'+label+'" src="data:image/png;base64,'+data.sections[depth][mode]+'">'+
+    '<svg aria-hidden="true" viewBox="0 0 160 160">'+line+markers+'</svg></span>';
+}
+function sideView(){
+  // Orthogonal reference plane x=58. Pixel centres are offset by half a cell.
+  const xx=y=>32+8*(y-14+.5), yy=depth=>20+8*(depth+.5);
+  const line=data.path.map(([d,y])=>xx(y)+","+yy(d)).join(" ");
+  const levels=data.inputs.map(i=>'<path d="M32 '+yy(i)+'h304" stroke="#75899b" stroke-width=".9" stroke-dasharray="4 4"/>'+
+    '<text text-anchor="end" x="25" y="'+(yy(i)+4)+'">'+i+'</text>').join("");
+  const ticks=[16,24,32,40,48].map(i=>'<text x="'+xx(i)+'" text-anchor="middle" y="15">'+i+'</text>').join("");
+  const tags=[["D",38,24,259],["A",27,32,109]].map(([l,r,h,x])=>{
+    const y=yy(h);
+    return '<line x1="'+x+'" x2="'+xx(r)+'" y1="'+y+'" y2="'+y+'" stroke="#213456" stroke-width="1.4"/>'+
+      '<circle cx="'+xx(r)+'" cy="'+y+'" r="4" fill="#b32a53" stroke="white" stroke-width="1.6"/>'+
+      '<circle cx="'+x+'" cy="'+y+'" r="9" fill="#213456" stroke="white" stroke-width="1"/>'+
+      '<text x="'+x+'" y="'+(y+4)+'" fill="white" text-anchor="middle" font-weight="bold">'+l+'</text>';
+  }).join("");
+  const title=T("垂直截面 x = 58 · 红线为实测路径","Vertical section x = 58 · traced path in red");
+  el("sidePane").innerHTML='<svg role="img" aria-label="'+title+'" viewBox="0 0 352 300" font-family="Arial,sans-serif" font-size="12" fill="#263d50">'+
+    '<image x="32" y="20" width="304" height="264" style="image-rendering:pixelated" href="data:image/png;base64,'+data.side+'"/>'+
+    levels+ticks+'<text x="6" y="14">z</text><text x="330" y="14">y</text>'+
+    '<path d="M32 '+yy(z)+'h304" stroke="#08736c" stroke-width="1.8"/><path d="M31 '+yy(z)+'l-6 -4v8z" fill="#08736c"/>'+
+    '<polyline points="'+line+'" stroke="white" stroke-width="5.1" fill="none" stroke-linejoin="round"/>'+
+    '<polyline points="'+line+'" stroke="#b32a53" stroke-width="2.8" fill="none" stroke-linejoin="round"/>'+tags+'</svg>';
+  set("sideLabel",title);
+  set("planeLabel",T("水平截面 z = "+z+" · 虚线为截取位置","Horizontal section z = "+z+" · cut along dashes"));
+}
+function displayDepth(){
+  el("viewer").dataset.bodies=String(paint===1);
+  if(paint===1)sideView();
+  const sampled=data.inputs.includes(z);
+  set("at",T("索引 "+(625+z)+"","Section "+(625+z))+"   ·   z = "+z);
+  set("type",sampled?T("模型输入的五层之一","One of the five input sections"):T("只用于核实的中间层","Intervening section used for verification only"));
+  el("type").dataset.input=String(sampled);
+  el("depth").value=z;
+  el("depth").setAttribute("aria-valuetext",el("at").textContent);
+  el("large").innerHTML=pane(z,paint,true);
+  el("layers").innerHTML=paint?keys(["Q R S T","D A","B",T("其他油体","Other oil")],shade):keys(formNames(),swatches);
+  let note=T("切片按逐像素标注的五类赋存形态着色。同一个油体在不同位置可能呈现不同形态。","Colours show the five annotated forms. One oil body can have a different appearance on each section.");
+  if(paint===1){
+    note=z>=23?T("红线或红点标出 D 通向 A 的一条实测路径。它先从 z = 24 退到 z = 23，再抵达 z = 32。B 属于另一油体。","The red mark traces an oil path from D to A. It goes from z = 24 back to 23 before reaching 32. B belongs to another body."):
+      T("完整体积中，Q、R、S 和 T 同属一个油体。颜色按三维油体划分，字母只标在输入切片上。","Q, R, S and T belong to one body in the full stack. Colours identify bodies in 3D. Letters appear only on input planes.");
+  }
+  set("insight",note);
+}
+function inspect(depth,mode){
+  z=depth;paint=mode;
+  highlight("colourMode",paint);displayDepth();
+  el("viewer").showModal();
+  el("depth").focus({preventScroll:true});
+}
+function colour(f){
+  const mag=view===2?Math.min(1,Math.abs(f)/.04):Math.min(1,f/.1);
+  const s=mag;
+  const start=[240,245,247];
+  const end=view===2?(f>0?[27,101,122]:[164,51,93]):[17,74,103];
+  const c=start.map((a,i)=>Math.round(a+(end[i]-a)*s));
+  const light=c.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});
+  const lum=light[0]*.2126+light[1]*.7152+light[2]*.0722;
+  return 'background:rgb('+c.join(",")+');color:'+(lum<.18?"#fff":"#091b2a");
+}
+function cellValue(k){
+  const i=Math.floor(k/5),j=k%5;
+  const a=data.scenes[answer].u[i][j],b=data.truth[i][j];
+  return [a,b,a-b];
+}
+function cellInfo(){
+  const [a,b,diff]=cellValue(cell);
+  const n=formNames(),i=Math.floor(cell/5),j=cell%5;
+  const pair=n[i]+" → "+n[j];
+  el("cellNote").innerHTML="<strong>"+pair+"</strong> &nbsp; "+T("估计 ","Estimate ")+percent(a,4)+T("，实测 "," · Reference ")+percent(b,4)+T("，估计减实测为 "," · Difference ")+delta(diff,4)+T(" 个百分点。"," pp.");
+  set("hint",T("点任一格看数值。每格表示随机抽到的两个油体素依次呈现这两种形态、且属于同一油体的概率。","Select a cell for more digits. It gives the chance that two independent oil voxels have those forms in that order and share a body."));
+  el("matrix").querySelectorAll("button").forEach((button,k)=>button.setAttribute("aria-pressed",String(cell===k)));
+}
+function matrix(){
+  const names=formNames();
+  let html='<span class="axis y">'+(view===2?T("百分点","pp"):"%")+'</span>';
+  names.forEach(n=>html+='<span class="axis">'+n+'</span>');
+  for(let i=0;i<5;i++){
+    html+='<span class="axis y">'+names[i]+'</span>';
+    for(let j=0;j<5;j++){
+      const k=5*i+j,v=cellValue(k)[view];
+      const t=view===2?delta(v):(100*v).toFixed(2);
+      const val=view===2?delta(v,4)+T(" 个百分点"," pp"):percent(v,4);
+      html+='<button type="button" class="cell" style="'+colour(v)+'" aria-label="'+names[i]+' → '+names[j]+' '+val+'">'+t+'</button>';
+    }
+  }
+  el("matrix").innerHTML=html;
+  el("matrix").querySelectorAll("button").forEach((button,k)=>button.onclick=()=>{cell=k;cellInfo()});
+  const unit=view===2?T("估计减实测（百分点）","Estimate − reference (pp)"):T("联合概率（%）","Joint probability (%)");
+  el("scale").innerHTML='<span class="unit">'+unit+'</span>'+(view===2?'−4<i style="background:linear-gradient(90deg,#a4335d,#f0f5f7,#1b657a)"></i>+4':'0<i style="background:linear-gradient(90deg,#f0f5f7,#114a67)"></i>10');
+  cellInfo();
+}
+function results(){
+  const s=data.scenes[answer],p=s.p,prior=data.scenes[0].p;
+  el("bars").innerHTML=["QR","ST","RS","QT"].map((key,i)=>{
+    const colour=["var(--teal)","var(--mauve)","var(--muted)","var(--muted)"][i];
+    const marker=answer?'<span class="prior" style="left:'+percent(prior[key],5)+'"></span>':"";
+    return '<div class="prob"><strong style="color:'+colour+'">'+namePair(key)+'</strong><span class="track"><i style="background:'+colour+';width:'+percent(p[key],5)+'"></i>'+marker+'</span><b>'+percent(p[key],2)+'</b></div>';
+  }).join("");
+  set("prior",!answer?T("同一油体的概率。Q–R 是待核实的一对，S–T 与它没有共同端点。","Chance of sharing a body. Q–R is the pair to check. S–T shares neither endpoint."):T("细竖线标出核实前的估计。","Vertical ticks mark estimates before the check."));
+  const story=[
+    T("S 很可能与 R 相连，T 很可能与 Q 相连。因此，判断 Q 和 R 是否相连，也能帮助判断 S 和 T 的关系。","S is very likely to join R, and T is likely to join Q. This makes the connection between S and T depend on the answer for Q and R."),
+    T("完整体积证实 Q 与 R 相连。仅给模型这一个答案，S–T 的连通概率就从 "+percent(prior.ST,1)+" 升至 "+percent(p.ST,1)+"。","The full stack confirms Q and R are connected. With that answer alone, the estimated chance for S–T rises from "+percent(prior.ST,1)+" to "+percent(p.ST,1)+"."),
+    T("这里假设 Q 与 R 不相连。模型会把 S–T 的连通概率降至接近零。实际体积中，四个油区属于同一油体。","This assumes Q and R are separate. The predicted chance for S–T falls almost to zero. In the measured volume all four regions share a body.")
+  ];
+  el("feedback").dataset.assumption=String(answer===2);
+  set("feedback",story[answer]);
+  const summary=[[T("总连通概率","Total estimate"),percent(s.total)],[T("完整体积实测","Full stack"),percent(data.reference)],[T("矩阵绝对误差","Matrix error"),s.error.toFixed(5)]];
+  el("stats").innerHTML=summary.map(([label,v])=>'<div><span>'+label+'</span><b>'+v+'</b></div>').join("");
+  matrix();
+}
+function language(){
+  document.documentElement.lang=T("zh-CN","en");
+  document.title=T("OilSpan · 视野 97","OilSpan · Field 97");
+  set("language",T("English","中文"));
+  set("title",T("从五张切片估计三维剩余油连通性","Residual oil connectivity from five sections"));
+  set("desc",T("碳酸盐岩 P · 第一次纳米颗粒注入后 · 视野 97。五张切片上有 "+data.islands+" 个油区，完整的 33 层体积中有 "+data.bodies+" 个油体。","Carbonate P after the first nanoparticle injection. The five sections contain "+data.islands+" oil regions. The 33-section volume contains "+data.bodies+" oil bodies."));
+  el("legend").innerHTML=keys(formNames(),swatches);
+  set("browse",T("查看完整 33 层 ↗","Explore all 33 sections ↗"));
+  el("strip").replaceChildren();
+  for(const dep of data.inputs){
+    const b=document.createElement("button");
+    b.type="button";b.className="slice";
+    b.innerHTML=pane(dep,0,false)+'<small><span>z = '+dep+'</span><i>#'+(625+dep)+'</i></small>';
+    b.setAttribute("aria-label",T("放大第 "+(625+dep)+" 层","Enlarge section "+(625+dep)));
+    b.onclick=()=>inspect(dep,0);
+    el("strip").append(b);
+  }
+  const p=data.scenes[0].p;
+  el("trip").innerHTML='<span>'+T("核实前","Before checking")+' &nbsp; D–A '+percent(p.DA)+' &nbsp; · &nbsp; D–B '+percent(p.DB)+'</span><button class="link" type="button" id="path">'+T("追踪 D 到 A 的折返路径 →","Trace the detour from D to A →")+'</button>';
+  el("path").onclick=()=>inspect(23,1);
+  set("relations",T("核实 Q 与 R 的连接","Checking the link between Q and R"));
+  set("composition",T("五类形态的连通矩阵","Connectivity between forms"));
+  set("num1",T("图 9","FIG. 9"));set("num2",T("图 2","FIG. 2"));
+  buttons("ask",T(["核实前","相连 · 实测","分离 · 假设"],["Before","Connected · observed","Separate · hypothetical"]),answer,k=>{answer=k;results()});
+  buttons("contrast",T(["模型估计","完整体积","估计偏差"],["Estimate","Full stack","Difference"]),view,k=>{view=k;matrix()});
+  set("close","×");
+  el("close").setAttribute("aria-label",T("关闭","Close"));
+  el("depth").setAttribute("aria-label",T("扫描层号","Section number"));
+  el("colourMode").setAttribute("aria-label",T("着色方式","Colour scheme"));
+  buttons("colourMode",T(["逐层形态标注","完整体积中的油体"],["Section labels","Bodies in the full volume"]),paint,k=>{paint=k;displayDepth()});
+  el("levels").replaceChildren();
+  data.inputs.forEach(l=>{
+    const b=document.createElement("button");
+    b.textContent="z="+l;b.type="button";
+    b.onclick=()=>{z=l;displayDepth()};
+    el("levels").append(b);
+  });
+  set("about",T("数据位置与误差定义","Location and error definition"));
+  set("source",T("NPI-006，起始层 625，起始行 192，起始列 352，视野 160 × 160 × 33 个体素。三个坐标都从 0 开始。模型读取间隔为 8 的五层，借助相同五层相邻视野的形态统计调整估计。其余层用于核实连通和计算参考矩阵。","NPI-006, starting at section 625, row 192, column 352, with zero-based indexing. The field spans 160 × 160 × 33 voxels. OilSpan uses five sections spaced eight voxels apart and matches form statistics across neighbouring fields on the same planes. The intervening sections supply the reference."));
+  set("notation",T("表格按百分数显示。矩阵误差把 25 格的概率绝对差相加，使用 0 到 1 的概率单位。本页只展示一处视野。论文表 2 汇总多处视野，按岩样等权平均。","Cells display percentages. Matrix error sums all 25 absolute differences in probability units, before multiplication by 100. This example covers one field. Table 2 of the article averages over many fields with equal weight per rock."));
+  set("credit",T("原始标注来自","Source labels by the contributors to"));
+  set("adapted",T("依原始坐标截取，按形态或三维连通域着色。","Cropped and coloured by form or connected component."));
+  results();
+}
+el("depth").oninput=e=>{z=Number(e.target.value);displayDepth()};
+el("close").onclick=()=>el("viewer").close();
+el("language").onclick=()=>{lang=lang==="zh"?"en":"zh";language()};
+el("browse").onclick=()=>inspect(16,1);
+language();
+</script>
+</body>
+</html>
